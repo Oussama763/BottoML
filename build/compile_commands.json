@@ -1,0 +1,8 @@
+[
+{
+  "directory": "/home/oussama/BottoML/build",
+  "command": "/usr/bin/c++  -I/home/oussama/BottoML/includes -std=gnu++20 -Wall -Wextra -Wpedantic -o CMakeFiles/app.dir/src/test.cpp.o -c /home/oussama/BottoML/src/test.cpp",
+  "file": "/home/oussama/BottoML/src/test.cpp",
+  "output": "CMakeFiles/app.dir/src/test.cpp.o"
+}
+]
