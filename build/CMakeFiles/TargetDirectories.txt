@@ -1,0 +1,3 @@
+/home/oussama/BottoML/build/CMakeFiles/app.dir
+/home/oussama/BottoML/build/CMakeFiles/edit_cache.dir
+/home/oussama/BottoML/build/CMakeFiles/rebuild_cache.dir

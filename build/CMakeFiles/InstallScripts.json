@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/oussama/BottoML/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

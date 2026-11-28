@@ -1,21 +1,12 @@
 #pragma once
 
-#include <iostream>
+#include <cstddef>
 #include <cmath>
-#include <vector>
-
-template <typename RealFunc>
-double deriv(RealFunc f, double x, double h = 1e-6)
-{
-	return (f(x + h) - f(x - h))/(2.0*h);
-}
+#include "calc_ts.hpp"
+#include "norm_ts.hpp"
 
 
-template <typename RealFunc>
-double sec_deriv(RealFunc f, double x, double h = 1e-4)
-{
-	return (f(x + h) + f(x - h) - 2*f(x))/(h*h);
-}
+namespace btml {
 
 /*
  * @brief Finds an approximate value for the minimum of a function (if exists) with real values. we use Newton-Raphson algorithm.
@@ -51,4 +42,23 @@ double func_min(RealFunc f, double x_0, double epsilon = 1e-8)
  * @return an estimated value for the point where f reachs the minimum
  */
 template <typename InputFunc>
-std::vector<double> grad_descent(InputFunc f, std::vector<double>& X_0, double epsilon = 1e-4);	
+std::vector<double> grad_descent(InputFunc f, std::vector<double> X_0, double alpha, double epsilon = 1e-6)
+{
+	std::size_t n = X_0.size();
+	std::vector<double> appr_min(n);
+	std::vector<double> grad = gradient(f, X_0);
+
+	while(norminf(grad) > epsilon)
+	{
+		for(std::size_t i = 0; i < n; i ++)
+		{
+			appr_min[i] -= alpha*grad[i];
+		}
+		
+		grad = gradient(f, appr_min);
+	}
+
+	return appr_min;
+}	
+
+}
