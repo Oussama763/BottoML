@@ -11,7 +11,7 @@ auto f = [](std::vector<double> X)
 int main()
 {
 	std::vector<double> X_0 = {2.0, 2.0};
-	std::vector<double> grad = btml::grad_descent(f, X_0, 1e-1);
+	std::vector<double> grad = btml::gr_d_batch_var_step(f, X_0);
 	std::cout << grad[0] << "          " << grad[1];
 	return 0;
 }
