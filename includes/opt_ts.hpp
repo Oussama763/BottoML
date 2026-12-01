@@ -76,18 +76,20 @@ std::vector<double> gr_d_batch(InputFunc f, std::vector<double> X_0, double alph
 template <typename InputFunc>
 std::vector<double> gr_d_batch_var_step(InputFunc f, std::vector<double> X_0, double epsilon = 1e-6)
 {
+	int max_itr = 10000;
+	int itr = 0;
 	std::size_t n = X_0.size();
 	std::vector<double> appr_min = X_0;
 	std::vector<double> grad = gradient(f, X_0);
 	double c = 1e-4;
 	double r = 0.5;
 
-	while(btml::norminf(grad) > epsilon)
+	while(btml::norminf(grad) > epsilon && itr < max_itr)
 	{
 		double alpha = 1.0;
 		int enter = 0;
 		std::vector<double> X_trial = X_0;
-		while(enter == 0 || (f(X_trial) > f(appr_min) - c*alpha*btml::norm2(grad)*btml::norm2(grad)))
+		while(alpha > 1e-16 && (enter == 0 || (f(X_trial) > f(appr_min) - c*alpha*btml::norm2(grad)*btml::norm2(grad))))
 		{
 			for(std::size_t i = 0; i < n; i++)                          // in this loop we are using Armijo algorithm because it's
 			{                                                           // safer and keeps the function from going up in the 
@@ -102,8 +104,15 @@ std::vector<double> gr_d_batch_var_step(InputFunc f, std::vector<double> X_0, do
 			enter = 1;
 		}
 
+		if(alpha < 1e-16)
+		{
+			break;
+		}
+
 		appr_min.swap(X_trial);
 		grad = gradient(f, appr_min);
+
+		itr++;
 	}
 
 	return appr_min;

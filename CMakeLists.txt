@@ -1,16 +1,24 @@
-cmake_minimum_required(VERSION 3.20)
-project(num_opt LANGUAGES CXX)
+cmake_minimum_required(VERSION 3.16)
+project(BottoML LANGUAGES CXX)
 
-# Use C++20 and export compile_commands.json for clangd LSP
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 
-# Define the executable
-add_executable(app src/test.cpp)
+# Header-only library target
+add_library(bottoml INTERFACE)
+target_include_directories(bottoml INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/includes)
 
-# Point the compiler to your headers folder
-target_include_directories(app PRIVATE includes)
+# Enable CTest
+enable_testing()
 
-# Enable strict compiler warnings to catch numerical/scope bugs early
-target_compile_options(app PRIVATE -Wall -Wextra -Wpedantic)
+# Helper macro to register each test file
+function(add_btml_test test_name test_src)
+    add_executable(${test_name} ${test_src})
+    target_link_libraries(${test_name} PRIVATE bottoml)
+    target_compile_options(${test_name} PRIVATE -Wall -Wextra -Wpedantic -UNDEBUG)
+    add_test(NAME ${test_name} COMMAND ${test_name})
+endfunction()
+
+add_btml_test(test_opt tests/test_opt.cpp)
+add_btml_test(test_linreg tests/test_linreg.cpp)
