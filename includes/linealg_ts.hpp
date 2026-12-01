@@ -32,4 +32,18 @@ std::vector<double> vector_add(std::vector<double>& X, std::vector<double>& Y)
 	return vector_sum;
 }
 
+
+double dot_product(std::vector<double>& X, std::vector<double>& Y)
+{
+	std::size_t n = X.size();
+	double prod = 0;
+
+	for(std::size_t i = 0; i < n; i++)
+	{
+		prod += (X[i]*Y[i]);
+	}
+
+	return prod;
+}
+
 }

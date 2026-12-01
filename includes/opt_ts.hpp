@@ -35,11 +35,12 @@ double func_min(RealFunc f, double x_0, double epsilon = 1e-8)
 
 
 /*
- * @brief Finds an approximate value for the minimum of a function (if exists) with vectorial values.
+ * @brief Finds an approximate value for the minimum of a function (if exists) with vectorial values using the batch gradient descent algorithm.
  * 
  * @tparam InputFunc callable matching the signature `double(std::vector<double>)`
  * @param f the real function for which we want to find the min
  * @param x_0 the starting point of the algorithm
+ * @param alpha the fixed step of the algorithm
  * @return an estimated value for the point where f reachs the minimum
  */
 template <typename InputFunc>
@@ -64,8 +65,14 @@ std::vector<double> gr_d_batch(InputFunc f, std::vector<double> X_0, double alph
 
 
 
-
-
+/*
+ * @brief Finds an approximate value for the minimum of a function (if exists) with vectorial values using the batch gradient descent with variable step alpha.
+ * 
+ * @tparam InputFunc callable matching the signature `double(std::vector<double>)`
+ * @param f the real function for which we want to find the min
+ * @param x_0 the starting point of the algorithm
+ * @return an estimated value for the point where f reachs the minimum
+ */
 template <typename InputFunc>
 std::vector<double> gr_d_batch_var_step(InputFunc f, std::vector<double> X_0, double epsilon = 1e-6)
 {
@@ -82,11 +89,11 @@ std::vector<double> gr_d_batch_var_step(InputFunc f, std::vector<double> X_0, do
 		std::vector<double> X_trial = X_0;
 		while(enter == 0 || (f(X_trial) > f(appr_min) - c*alpha*btml::norm2(grad)*btml::norm2(grad)))
 		{
-			for(std::size_t i = 0; i < n; i++)
-			{
-				X_trial[i] = appr_min[i] - alpha*grad[i];
+			for(std::size_t i = 0; i < n; i++)                          // in this loop we are using Armijo algorithm because it's
+			{                                                           // safer and keeps the function from going up in the 
+				X_trial[i] = appr_min[i] - alpha*grad[i];           // grad direction.
 			}
-			
+
 			if(enter == 1)
 			{
 				alpha *= r;
