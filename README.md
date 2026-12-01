@@ -8,7 +8,7 @@ The main goal is learning machine learning and optimization algorithms by implem
 
 I chose C++ because it is widely used with CUDA for high performance prgramming and direct memory management, so it's a good idea to learn C++ along the way.
 
-### Current state 
+### Current status 
 
 The latest change was adding the gradient descent algorithm with variable step that I return using Armijo algorithm. 
 
