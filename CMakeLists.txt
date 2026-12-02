@@ -22,3 +22,6 @@ endfunction()
 
 add_btml_test(test_opt tests/test_opt.cpp)
 add_btml_test(test_linreg tests/test_linreg.cpp)
+
+add_executable(vis_linreg examples/vis_linreg.cpp)
+target_include_directories(vis_linreg PRIVATE includes)
