@@ -10,9 +10,13 @@ I chose C++ because it is widely used with CUDA for high performance prgramming 
 
 ### Current status 
 
-The latest change was adding the gradient descent algorithm with variable step that I return using Armijo algorithm. 
+The latest change was adding the Linear Regression class and it's working. 
 
-The next goal is to implement the linear regression Class, that has the attributes and the methodes we need for proper usage.
+Here is a plot that you can enjoy looking at:
+
+<p align="center">
+  <img src="assets/linreg_fit.png" alt="Linear Regression Fit" width="750">
+</p>
 
 ### You are welcome to contribute!
 
